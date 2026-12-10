@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data: raw API responses are large, regenerate via collect_data.py
+data/raw/
