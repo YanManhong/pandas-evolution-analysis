@@ -2,8 +2,10 @@
 
 import json
 import math
-from collections import Counter
+from collections import Counter, defaultdict
 from decimal import ROUND_HALF_UP, Decimal
+from statistics import fmean
+from typing import NamedTuple
 
 from validate_raw_data import digest, read_table
 
@@ -127,6 +129,79 @@ def compare_model(old, new):
     )
 
 
+class _BacktestPoint(NamedTuple):
+    actual: float
+    prediction: float
+    raw_prediction: float
+    reference_lower: float
+    reference_upper: float
+
+
+def _backtest_scores(rows):
+    """按 v5 口径从预测明细计算指标，不调用模型的评分函数。"""
+    absolute = [abs(r.prediction - r.actual) for r in rows]
+    zeros = sum(r.actual == 0 for r in rows)
+    covered = sum(r.reference_lower <= r.actual <= r.reference_upper for r in rows)
+    mape = None if zeros else 100 * fmean(err / r.actual for err, r in zip(absolute, rows))
+    return {
+        "n": len(rows),
+        "mae": fmean(absolute),
+        "rmse": math.sqrt(fmean(err * err for err in absolute)),
+        "mape_percent": mape,
+        "zero_actual_count": zeros,
+        "reference_band_coverage": covered / len(rows),
+        "negative_raw_predictions": sum(r.raw_prediction < 0 for r in rows),
+    }
+
+
+def verify_backtest_metrics(predictions, metrics):
+    """核对各步长及合并回测。合并时按每条预测计权，不能平均各步长的 RMSE。"""
+
+    def model_key(row):
+        return row["target"], row["family"], row["model"], row["selected_model"]
+
+    groups = defaultdict(list)
+    for row in predictions:
+        key = model_key(row)
+        horizon = row["horizon"]
+        if horizon not in ("1", "2", "3"):
+            raise ValueError(f"回测步长无效 {key} / {horizon}")
+        point = _BacktestPoint(*(float(row[field]) for field in _BacktestPoint._fields))
+        if not all(map(math.isfinite, point)) or point.actual < 0:
+            raise ValueError(f"回测数值无效 {key} / {horizon}")
+        if not 0 <= point.reference_lower <= point.prediction <= point.reference_upper:
+            raise ValueError(f"参考区间无效 {key} / {horizon}")
+        if point.prediction != max(0.0, point.raw_prediction):
+            raise ValueError(f"非负截断结果不符 {key} / {horizon}")
+        groups[key, horizon].append(point)
+        groups[key, "0"].append(point)
+
+    if not groups:
+        raise ValueError("缺少回测明细")
+    for row in metrics:
+        key = model_key(row), row["horizon"]
+        group = groups.pop(key, None)
+        if not group:
+            raise ValueError(f"回测汇总重复或没有对应明细 {key}")
+        for name, expected in _backtest_scores(group).items():
+            value = row[name]
+            if expected is None:
+                matches = value == ""
+            elif isinstance(expected, int):
+                matches = value == str(expected)
+            else:
+                # 同一次运行的明细与汇总只允许浮点舍入差，跨环境对比仍沿用 0.001。
+                matches = value != "" and math.isclose(
+                    float(value), expected, rel_tol=1e-10, abs_tol=1e-10
+                )
+            if not matches:
+                raise ValueError(
+                    f"回测指标不符 {key} / {name}，汇总值 {value!r}，明细重算 {expected}"
+                )
+    if groups:
+        raise ValueError(f"缺少回测汇总 {next(iter(groups))}")
+
+
 def audit(base, run, processed):
     def compare_dir(a, b):
         return [compare_table(p, b / p.name) for p in sorted(a.glob("*.csv"))]
@@ -143,6 +218,15 @@ def audit(base, run, processed):
         )
         for stem in KEYS
     ]
+    for label, folder in (("v5 原表", base), ("本次复算", run)):
+        directory = folder / "results/forecast"
+        try:
+            verify_backtest_metrics(
+                read_table(directory / "test_predictions.csv"),
+                read_table(directory / "test_metrics.csv"),
+            )
+        except ValueError as exc:
+            raise ValueError(f"{label} / {exc}") from exc
     same = compare_summary(summary(base), summary(run))
     selected = {
         (r["target"], r["model"])

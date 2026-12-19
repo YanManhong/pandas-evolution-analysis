@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from compare_results import compare_model, compare_summary, compare_table
+from compare_results import compare_model, compare_summary, compare_table, verify_backtest_metrics
 from error_analysis import FAMILIES, diagnostics, errors, omit_each_month, score_rows
 from validate_raw_data import (
     check_metadata,
@@ -102,6 +102,88 @@ class FileChecks(unittest.TestCase):
         a = {"r": [0.503, 0.1], "n": 47}
         self.assertTrue(compare_summary(a, dict(a, r=[0.503 + 1e-14, 0.1])))
         self.assertFalse(compare_summary(a, {"r": a["r"]}))
+
+
+class BacktestMetricChecks(unittest.TestCase):
+    def setUp(self):
+        model = dict(target="commit_count", family="naive", model="naive", selected_model="True")
+
+        def row(horizon, actual, prediction, raw, lower, upper):
+            return dict(
+                model,
+                horizon=horizon,
+                actual=actual,
+                prediction=prediction,
+                raw_prediction=raw,
+                reference_lower=lower,
+                reference_upper=upper,
+            )
+
+        def score(horizon, n, mae, rmse, mape, zeros, coverage, negatives):
+            return dict(
+                model,
+                horizon=horizon,
+                n=n,
+                mae=mae,
+                rmse=rmse,
+                mape_percent=mape,
+                zero_actual_count=zeros,
+                reference_band_coverage=coverage,
+                negative_raw_predictions=negatives,
+            )
+
+        # 包含一次恰好命中上界、一次负预测截断和一个零实际值。
+        self.points = [
+            row("1", "10", "8", "8", "6", "10"),
+            row("2", "4", "0", "-1", "0", "3"),
+            row("3", "0", "0", "0", "0", "1"),
+        ]
+        self.metrics = [
+            score("0", "3", "2", str((20 / 3) ** 0.5), "", "1", str(2 / 3), "1"),
+            score("1", "1", "2", "2", "20", "0", "1", "0"),
+            score("2", "1", "4", "4", "100", "0", "0", "1"),
+            score("3", "1", "0", "0", "", "1", "1", "0"),
+        ]
+
+    def test_pooled_and_per_horizon_are_independent_of_order(self):
+        verify_backtest_metrics(self.points[::-1], self.metrics[::-1])
+
+    def test_wrong_pooled_metrics_are_detected_by_name(self):
+        for field, wrong in {
+            "n": "4",
+            "mae": "2.0005",
+            "rmse": "2",
+            "mape_percent": "0",
+            "zero_actual_count": "0",
+            "reference_band_coverage": "1",
+            "negative_raw_predictions": "0",
+        }.items():
+            changed = dict(self.metrics[0], **{field: wrong})
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                verify_backtest_metrics(self.points, [changed, *self.metrics[1:]])
+
+    def test_detects_wrong_per_horizon_percentage_with_correct_pool(self):
+        self.metrics[1]["mape_percent"] = "0.2"
+        with self.assertRaisesRegex(ValueError, "mape_percent"):
+            verify_backtest_metrics(self.points, self.metrics)
+
+    def test_missing_duplicate_or_mislabelled_summary(self):
+        wrong = dict(self.metrics[0], model="ses")
+        for rows in (self.metrics[1:], self.metrics * 2, [wrong, *self.metrics[1:]]):
+            with self.subTest(rows=rows), self.assertRaisesRegex(ValueError, "回测汇总"):
+                verify_backtest_metrics(self.points, rows)
+
+    def test_invalid_point_is_rejected_before_scoring(self):
+        for change in (
+            {"horizon": "0"},
+            {"actual": "nan"},
+            {"raw_prediction": "6"},
+            {"reference_upper": "5"},
+            {"reference_lower": "-1"},
+        ):
+            changed = dict(self.points[0], **change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify_backtest_metrics([changed, *self.points[1:]], self.metrics)
 
 
 class ForecastChecks(unittest.TestCase):
