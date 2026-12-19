@@ -1,0 +1,355 @@
+{
+  "analysis": [
+    {
+      "name": "commit_authors.csv",
+      "reference": 8932,
+      "reproduced": 8932,
+      "same_bytes": true,
+      "same_order": true,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    },
+    {
+      "name": "contributors.csv",
+      "reference": 1276,
+      "reproduced": 1276,
+      "same_bytes": true,
+      "same_order": true,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    },
+    {
+      "name": "issue_closures.csv",
+      "reference": 7144,
+      "reproduced": 7144,
+      "same_bytes": false,
+      "same_order": false,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    },
+    {
+      "name": "issue_labels.csv",
+      "reference": 149,
+      "reproduced": 149,
+      "same_bytes": true,
+      "same_order": true,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    },
+    {
+      "name": "issue_lifecycle.csv",
+      "reference": 5071,
+      "reproduced": 5071,
+      "same_bytes": true,
+      "same_order": true,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    },
+    {
+      "name": "monthly_metrics.csv",
+      "reference": 47,
+      "reproduced": 47,
+      "same_bytes": true,
+      "same_order": true,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    },
+    {
+      "name": "pr_lifecycle.csv",
+      "reference": 13396,
+      "reproduced": 13396,
+      "same_bytes": true,
+      "same_order": true,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    },
+    {
+      "name": "pr_merges.csv",
+      "reference": 10028,
+      "reproduced": 10028,
+      "same_bytes": false,
+      "same_order": false,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    },
+    {
+      "name": "release_windows.csv",
+      "reference": 35,
+      "reproduced": 35,
+      "same_bytes": true,
+      "same_order": true,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    },
+    {
+      "name": "releases.csv",
+      "reference": 36,
+      "reproduced": 36,
+      "same_bytes": true,
+      "same_order": true,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    }
+  ],
+  "processed": [
+    {
+      "name": "commits.csv",
+      "reference": 8932,
+      "reproduced": 8932,
+      "same_bytes": true,
+      "same_order": true,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    },
+    {
+      "name": "contributors.csv",
+      "reference": 4341,
+      "reproduced": 4341,
+      "same_bytes": true,
+      "same_order": true,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    },
+    {
+      "name": "issues.csv",
+      "reference": 18467,
+      "reproduced": 18467,
+      "same_bytes": true,
+      "same_order": true,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    },
+    {
+      "name": "monthly_metrics.csv",
+      "reference": 47,
+      "reproduced": 47,
+      "same_bytes": true,
+      "same_order": true,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    },
+    {
+      "name": "pull_requests.csv",
+      "reference": 13396,
+      "reproduced": 13396,
+      "same_bytes": true,
+      "same_order": true,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    },
+    {
+      "name": "releases.csv",
+      "reference": 36,
+      "reproduced": 36,
+      "same_bytes": true,
+      "same_order": true,
+      "removed": 0,
+      "added": 0,
+      "equal": true
+    }
+  ],
+  "forecast": [
+    {
+      "name": "validation_candidates.csv",
+      "reference": 30,
+      "reproduced": 30,
+      "unmatched_keys": 0,
+      "cells_outside_tolerance": 0,
+      "categorical_changes": 0,
+      "exceptions": [],
+      "two_decimal_differences": 0,
+      "diagnostic_cells_changed": 0,
+      "max_abs_difference": {
+        "mae": 0.000201479034615204,
+        "rmse": 0.00047661219191041937,
+        "mape_percent": 7.579328752882475e-05
+      },
+      "equal": true
+    },
+    {
+      "name": "validation_predictions.csv",
+      "reference": 810,
+      "reproduced": 810,
+      "unmatched_keys": 0,
+      "cells_outside_tolerance": 6,
+      "categorical_changes": 0,
+      "exceptions": [
+        {
+          "key": [
+            "commit_count",
+            "arima_1_0_1",
+            "2025-07",
+            "1"
+          ],
+          "column": "prediction",
+          "reference": 77.25805362263466,
+          "reproduced": 77.25583199689807,
+          "delta": 0.002221625736595456,
+          "selected_configuration": false
+        },
+        {
+          "key": [
+            "commit_count",
+            "arima_1_0_1",
+            "2025-07",
+            "1"
+          ],
+          "column": "raw_prediction",
+          "reference": 77.25805362263466,
+          "reproduced": 77.25583199689807,
+          "delta": 0.002221625736595456,
+          "selected_configuration": false
+        },
+        {
+          "key": [
+            "commit_count",
+            "arima_1_0_1",
+            "2025-07",
+            "2"
+          ],
+          "column": "prediction",
+          "reference": 79.99729881966316,
+          "reproduced": 79.99399690368786,
+          "delta": 0.0033019159752996075,
+          "selected_configuration": false
+        },
+        {
+          "key": [
+            "commit_count",
+            "arima_1_0_1",
+            "2025-07",
+            "2"
+          ],
+          "column": "raw_prediction",
+          "reference": 79.99729881966316,
+          "reproduced": 79.99399690368786,
+          "delta": 0.0033019159752996075,
+          "selected_configuration": false
+        },
+        {
+          "key": [
+            "commit_count",
+            "arima_1_0_1",
+            "2025-07",
+            "3"
+          ],
+          "column": "prediction",
+          "reference": 82.66954571482115,
+          "reproduced": 82.66521371885415,
+          "delta": 0.004331995967007174,
+          "selected_configuration": false
+        },
+        {
+          "key": [
+            "commit_count",
+            "arima_1_0_1",
+            "2025-07",
+            "3"
+          ],
+          "column": "raw_prediction",
+          "reference": 82.66954571482115,
+          "reproduced": 82.66521371885415,
+          "delta": 0.004331995967007174,
+          "selected_configuration": false
+        }
+      ],
+      "two_decimal_differences": 2,
+      "diagnostic_cells_changed": 537,
+      "max_abs_difference": {
+        "prediction": 0.004331995967007174,
+        "raw_prediction": 0.004331995967007174
+      },
+      "equal": false
+    },
+    {
+      "name": "test_predictions.csv",
+      "reference": 240,
+      "reproduced": 240,
+      "unmatched_keys": 0,
+      "cells_outside_tolerance": 0,
+      "categorical_changes": 0,
+      "exceptions": [],
+      "two_decimal_differences": 0,
+      "diagnostic_cells_changed": 120,
+      "max_abs_difference": {
+        "prediction": 0.00034388465255119627,
+        "raw_prediction": 0.00034388465255119627,
+        "reference_lower": 0.00034388531572915326,
+        "reference_upper": 0.0003438839893732393
+      },
+      "equal": true
+    },
+    {
+      "name": "test_metrics.csv",
+      "reference": 32,
+      "reproduced": 32,
+      "unmatched_keys": 0,
+      "cells_outside_tolerance": 0,
+      "categorical_changes": 0,
+      "exceptions": [],
+      "two_decimal_differences": 0,
+      "diagnostic_cells_changed": 0,
+      "max_abs_difference": {
+        "mae": 3.438676566247523e-05,
+        "rmse": 2.7054815369353946e-05,
+        "mape_percent": 4.3446701706528756e-05,
+        "reference_band_coverage": 0
+      },
+      "equal": true
+    },
+    {
+      "name": "future_all_models.csv",
+      "reference": 24,
+      "reproduced": 24,
+      "unmatched_keys": 0,
+      "cells_outside_tolerance": 0,
+      "categorical_changes": 0,
+      "exceptions": [],
+      "two_decimal_differences": 0,
+      "diagnostic_cells_changed": 0,
+      "max_abs_difference": {
+        "prediction": 1.1291309760963486e-05,
+        "raw_prediction": 1.1291309760963486e-05,
+        "reference_lower": 4.978239604724877e-05,
+        "reference_upper": 4.113679193551434e-05
+      },
+      "equal": true
+    },
+    {
+      "name": "future_selected.csv",
+      "reference": 6,
+      "reproduced": 6,
+      "unmatched_keys": 0,
+      "cells_outside_tolerance": 0,
+      "categorical_changes": 0,
+      "exceptions": [],
+      "two_decimal_differences": 0,
+      "diagnostic_cells_changed": 0,
+      "max_abs_difference": {
+        "prediction": 4.322802055867214e-06,
+        "raw_prediction": 4.322802055867214e-06,
+        "reference_lower": 4.978239604724877e-05,
+        "reference_upper": 4.113679193551434e-05
+      },
+      "equal": true
+    }
+  ],
+  "summary_equal": true,
+  "primary_equal": true,
+  "all_equal": false
+}

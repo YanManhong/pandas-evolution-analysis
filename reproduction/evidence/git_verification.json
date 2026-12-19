@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "git_count": 8932,
+  "api_count": 8932,
+  "missing_from_api": [],
+  "missing_from_git": [],
+  "git_sha_set_digest": "5a7040e1a6f8aff05f52ffffa772dd79a9673556c3678c86d2a909be81eb616f",
+  "api_sha_set_digest": "5a7040e1a6f8aff05f52ffffa772dd79a9673556c3678c86d2a909be81eb616f",
+  "timestamp_mismatches": 0,
+  "head": "d1724c6569d882790fee4e1f692f2d18107b756b",
+  "full_reachable_commit_objects": 40085,
+  "repo": "pandas-dev/pandas",
+  "branch": "main",
+  "start": "2023-01-01T00:00:00Z",
+  "end_exclusive": "2026-12-01T00:00:00Z",
+  "checked_at": "2026-12-19T15:06:26.090746+00:00",
+  "comparison": "Git vs exported commits.csv; both author and committer within UTC interval"
+}
