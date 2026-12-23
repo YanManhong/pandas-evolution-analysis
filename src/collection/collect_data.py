@@ -36,7 +36,7 @@
 用法
 ----
     python src/collection/collect_data.py                       # 采集全部数据
-    python src/collection/collect_data.py --collect commits issues
+    python src/collection/collect_data.py --collect commits,issues
     python src/collection/collect_data.py --start 2023-01-01T00:00:00Z --end 2026-12-01T00:00:00Z
     python src/collection/collect_data.py --with-pr-detail      # 额外逐 PR 拉取 review_comments 等
 
@@ -275,13 +275,19 @@ def collect_commits(client: GitHubClient, store: RawStore, repo: str, start: str
     )
 
 
+def _reached_creation_cutoff(item: dict, end_dt: datetime) -> bool:
+    """按创建时间升序采集。达到截止时刻就停止，缺少时间时继续。"""
+    created = parse_dt(item.get("created_at"))
+    return created is not None and created >= end_dt
+
+
 def collect_issues(client: GitHubClient, store: RawStore, repo: str, start: str, end: str) -> int:
     end_dt = parse_dt(end)
     params = {"state": "all", "since": start, "sort": "created", "direction": "asc"}
     return collect_paginated(
         client, store, "issues", f"/repos/{repo}/issues", params,
         key_func=lambda o: str(o.get("number")),
-        stop_func=lambda o: parse_dt(o.get("created_at")) is not None and parse_dt(o.get("created_at")) >= end_dt,
+        stop_func=lambda item: _reached_creation_cutoff(item, end_dt),
     )
 
 
@@ -291,7 +297,7 @@ def collect_pulls(client: GitHubClient, store: RawStore, repo: str, start: str, 
     return collect_paginated(
         client, store, "pulls", f"/repos/{repo}/pulls", params,
         key_func=lambda o: str(o.get("number")),
-        stop_func=lambda o: parse_dt(o.get("created_at")) is not None and parse_dt(o.get("created_at")) >= end_dt,
+        stop_func=lambda item: _reached_creation_cutoff(item, end_dt),
     )
 
 

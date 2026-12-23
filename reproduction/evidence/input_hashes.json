@@ -1,0 +1,31 @@
+{
+  "commits.jsonl": {
+    "expected": "1f9f1e03fa9710006feb79848a6785aa8c197e5505ce48d7d9d88a5043d79e97",
+    "expected_size": 41419175,
+    "present": false
+  },
+  "issues.jsonl": {
+    "expected": "e7a71795e36fa93e55b1129d13a83ad8ab2ddb067b4d92364a23829d017f2102",
+    "expected_size": 162128573,
+    "present": false
+  },
+  "pulls.jsonl": {
+    "expected": "dbef5cb561e1255000c23b33d6f4feafa59aead37bc75a8c8456b5c735e8ebd7",
+    "expected_size": 738291636,
+    "present": false
+  },
+  "releases.jsonl": {
+    "expected": "5482d49c7c0eaf80426ed1d2f37d85ecdb5bf5126606d6fac118c592d77a34d7",
+    "expected_size": 814216,
+    "present": false
+  },
+  "metadata.json": {
+    "expected": "c5fcee2e4461a1db4f76c8b0081ff39d2b923332fa13353872a01f822ca80bd0",
+    "expected_size": 987,
+    "present": false
+  },
+  "contributors.jsonl": {
+    "present": false,
+    "reference_hash": null
+  }
+}

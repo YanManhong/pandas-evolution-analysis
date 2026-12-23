@@ -1,0 +1,35 @@
+{
+  "commits_day": {
+    "sha256": "b5a011f8d0431cc6a8c69f3e9d148639777f8fc4a1bd122d032cf53bbe2b7c3a",
+    "source": "repos/pandas-dev/pandas/commits?since=2026-11-30T00:00:00Z&until=2026-12-01T00:00:00Z&per_page=100",
+    "response_date": "Sat, 19 Dec 2026 14:51:04 GMT",
+    "rows": 12,
+    "expected": 12,
+    "match": true
+  },
+  "releases": {
+    "sha256": "e52989d3224acbf441037ddfa57385fcb7bcdf559837ef16677d702a61c960c5",
+    "source": "repos/pandas-dev/pandas/releases?per_page=100",
+    "response_date": "Sat, 19 Dec 2026 14:51:04 GMT",
+    "rows": 100,
+    "in_window": 36,
+    "match": true
+  },
+  "issues_page": {
+    "sha256": "e30ff9dd952c3a17f5ed9c93dd35f755d0bfd0963a7d27dd824c3dd930e840a4",
+    "source": "repos/pandas-dev/pandas/issues?state=all&since=2023-01-01T00:00:00Z&sort=created&direction=asc&per_page=100&page=1",
+    "response_date": "Sat, 19 Dec 2026 14:51:06 GMT",
+    "rows": 100,
+    "old_closures": 15,
+    "matching_old_closures": 15
+  },
+  "pulls_p6": {
+    "sha256": "9b59467895682c01af2fb75fdfdb4ed5557dbe0e472eaa60e2faf9b1f2885268",
+    "source": "repos/pandas-dev/pandas/pulls?state=all&sort=created&direction=desc&per_page=100&page=6",
+    "response_date": "Sat, 19 Dec 2026 15:04:06 GMT",
+    "rows": 100,
+    "in_window": 100,
+    "matching": 100,
+    "differing_pr_numbers": []
+  }
+}

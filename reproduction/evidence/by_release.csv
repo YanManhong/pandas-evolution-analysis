@@ -1,0 +1,5 @@
+﻿target,release_month,months,mean_month_mae
+commit_count,True,10,89.8077855400827
+commit_count,False,2,57.5906772235301
+issue_created,True,10,13.500466187248465
+issue_created,False,2,18.96199992832643
