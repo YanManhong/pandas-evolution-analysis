@@ -1,0 +1,175 @@
+{
+  "totals": {
+    "commit_count": 8932,
+    "issue_created": 5071,
+    "issue_closed": 7144,
+    "pr_created": 13396,
+    "pr_merged": 10028,
+    "release_count": 36,
+    "bot_commit_count": 213
+  },
+  "annual": [
+    {
+      "year": "2023",
+      "commit_count": 3017,
+      "issue_created": 2049,
+      "issue_closed": 2076,
+      "pr_created": 4109,
+      "pr_merged": 3506,
+      "release_count": 14,
+      "bot_commit_count": 26,
+      "months": 12,
+      "commits_per_month": 251.41666666666666,
+      "issues_per_month": 170.75
+    },
+    {
+      "year": "2024",
+      "commit_count": 1769,
+      "issue_created": 1392,
+      "issue_closed": 1319,
+      "pr_created": 2548,
+      "pr_merged": 2007,
+      "release_count": 4,
+      "bot_commit_count": 21,
+      "months": 12,
+      "commits_per_month": 147.41666666666666,
+      "issues_per_month": 116.0
+    },
+    {
+      "year": "2025",
+      "commit_count": 1097,
+      "issue_created": 896,
+      "issue_closed": 1029,
+      "pr_created": 1981,
+      "pr_merged": 1223,
+      "release_count": 6,
+      "bot_commit_count": 33,
+      "months": 12,
+      "commits_per_month": 91.41666666666667,
+      "issues_per_month": 74.66666666666667
+    },
+    {
+      "year": "2026",
+      "commit_count": 3049,
+      "issue_created": 734,
+      "issue_closed": 2720,
+      "pr_created": 4758,
+      "pr_merged": 3292,
+      "release_count": 12,
+      "bot_commit_count": 133,
+      "months": 11,
+      "commits_per_month": 277.1818181818182,
+      "issues_per_month": 66.72727272727273
+    }
+  ],
+  "peaks": {
+    "commit_count": "2026-10",
+    "issue_created": "2023-04",
+    "pr_created": "2026-10",
+    "active_developers": "2025-10"
+  },
+  "contributor_distribution": {
+    "non_bot_author_identities": 1272,
+    "all_author_identities": 1276,
+    "identified_bot_identities": 4,
+    "non_bot_commit_count": 8719,
+    "top10_commit_count": 5556,
+    "top10_share": 0.6372290400275261,
+    "gini": 0.8258308321088694,
+    "email_only_commits": 43
+  },
+  "issue_duration": {
+    "n": 4379,
+    "median_days": 17.774641203703705,
+    "mean_days": 203.4023005844392,
+    "p90_days": 843.5107916666669
+  },
+  "issue_duration_unobserved": 692,
+  "pr_merge_duration": {
+    "n": 9934,
+    "median_days": 0.8936516203703704,
+    "mean_days": 7.447599740462983,
+    "p90_days": 15.159422453703705
+  },
+  "pr_merge_unobserved": 3462,
+  "old_issue_closures": 2765,
+  "old_pr_merges": 94,
+  "release_intervals": {
+    "n": 35,
+    "median_days": 28.31636574074074,
+    "mean_days": 40.331538690476194,
+    "p90_days": 53.33962962962964
+  },
+  "commit_intervals_hours": {
+    "n": 8931,
+    "median": 0.4125
+  },
+  "correlations": {
+    "commit_count": {
+      "commit_count": 0.9999999999999999,
+      "active_developers": 0.5030457404008689,
+      "issue_created": 0.33823532772947984,
+      "pr_created": 0.9628657289314702,
+      "release_count": 0.4749370537203246
+    },
+    "active_developers": {
+      "commit_count": 0.5030457404008689,
+      "active_developers": 1.0,
+      "issue_created": 0.4900710146739199,
+      "pr_created": 0.5120221079690666,
+      "release_count": 0.2179318453719728
+    },
+    "issue_created": {
+      "commit_count": 0.3382353277294799,
+      "active_developers": 0.4900710146739199,
+      "issue_created": 1.0,
+      "pr_created": 0.23556157612541606,
+      "release_count": 0.30409394534928463
+    },
+    "pr_created": {
+      "commit_count": 0.9628657289314702,
+      "active_developers": 0.5120221079690667,
+      "issue_created": 0.23556157612541603,
+      "pr_created": 1.0,
+      "release_count": 0.5214907043689917
+    },
+    "release_count": {
+      "commit_count": 0.47493705372032463,
+      "active_developers": 0.2179318453719728,
+      "issue_created": 0.30409394534928463,
+      "pr_created": 0.5214907043689917,
+      "release_count": 1.0
+    }
+  },
+  "release_windows_n": 35,
+  "autocorrelations": {
+    "commit_count": [
+      0.7501836024240552,
+      0.5795263118480045,
+      0.4895596813009218,
+      0.38510051582128996,
+      0.3627054500675887,
+      0.3915283724562311,
+      0.2755372902962333,
+      0.15460026939948124,
+      0.11441937513660605,
+      0.013102606692578858,
+      -0.05600815366976699,
+      -0.10111863173373921
+    ],
+    "issue_created": [
+      0.8343111148173386,
+      0.7638428695979472,
+      0.7105474411203856,
+      0.6419813754272987,
+      0.6222380474930111,
+      0.5146004231351955,
+      0.4911024293948112,
+      0.4191700847203306,
+      0.3487940156013327,
+      0.31018167477759134,
+      0.23642685464670252,
+      0.21785784633392008
+    ]
+  }
+}

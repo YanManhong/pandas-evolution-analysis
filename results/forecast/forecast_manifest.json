@@ -1,0 +1,214 @@
+{
+  "generated_at": "2026-12-13T02:20:00.736876+00:00",
+  "data_start": "2023-01",
+  "data_end": "2026-11",
+  "observed_months": 47,
+  "initial_training": [
+    "2023-01",
+    "2024-12"
+  ],
+  "validation": [
+    "2025-01",
+    "2025-11"
+  ],
+  "test": [
+    "2025-12",
+    "2026-11"
+  ],
+  "validation_origins": 9,
+  "test_origins": 10,
+  "horizons": [
+    1,
+    2,
+    3
+  ],
+  "selection_metric": "validation_pooled_rmse",
+  "point_selection_uses_test": false,
+  "expanding_training": true,
+  "overlapping_predictions": true,
+  "candidate_arima_trend": "constant when d=0; no drift when d=1; non-seasonal",
+  "reference_band": "point +/- horizon-specific validation absolute error 90% quantile (higher); lower clipped at zero; not a guaranteed probability interval",
+  "reference_band_uses_test": false,
+  "negative_handling": "clip to zero consistently in validation, test and future; evaluate before rounding",
+  "mape_zero_handling": "entire group MAPE missing if any actual is zero",
+  "source_sha256": "2c3d73541b277e97cac07c61837202342d0e2566ce5f7c7bde19ffde0b573c55",
+  "analysis_manifest_sha256": "89790854652ab9b7716a15528d3edc6740919c511eaf51abd536e3895237476d",
+  "selected_models": {
+    "commit_count": {
+      "winner": "arima",
+      "chosen": {
+        "naive": {
+          "family": "naive"
+        },
+        "moving_average": {
+          "family": "moving_average",
+          "window": 3
+        },
+        "ses": {
+          "family": "ses"
+        },
+        "arima": {
+          "family": "arima",
+          "order": [
+            2,
+            0,
+            0
+          ]
+        }
+      },
+      "reference_widths": {
+        "naive": {
+          "1": 48.0,
+          "2": 104.0,
+          "3": 88.0
+        },
+        "moving_average": {
+          "1": 48.0,
+          "2": 104.0,
+          "3": 111.66666666666666
+        },
+        "ses": {
+          "1": 47.27465028781246,
+          "2": 103.27465028781246,
+          "3": 102.4103225229001
+        },
+        "arima": {
+          "1": 46.20065146349063,
+          "2": 89.6549876135468,
+          "3": 81.04228694266465
+        }
+      }
+    },
+    "issue_created": {
+      "winner": "arima",
+      "chosen": {
+        "naive": {
+          "family": "naive"
+        },
+        "moving_average": {
+          "family": "moving_average",
+          "window": 3
+        },
+        "ses": {
+          "family": "ses"
+        },
+        "arima": {
+          "family": "arima",
+          "order": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "reference_widths": {
+        "naive": {
+          "1": 29.0,
+          "2": 32.0,
+          "3": 14.0
+        },
+        "moving_average": {
+          "1": 21.66666666666667,
+          "2": 17.0,
+          "3": 17.0
+        },
+        "ses": {
+          "1": 24.028094153700607,
+          "2": 20.270611628756257,
+          "3": 15.460518936631942
+        },
+        "arima": {
+          "1": 24.291455252265322,
+          "2": 20.726443979744502,
+          "3": 15.394090297864594
+        }
+      }
+    }
+  },
+  "final_fit_diagnostics": {
+    "commit_count": {
+      "naive": {
+        "parameters": {},
+        "warnings": []
+      },
+      "moving_average": {
+        "parameters": {},
+        "warnings": []
+      },
+      "ses": {
+        "parameters": {
+          "smoothing_level": 0.5690478438167424,
+          "initial_level": 321.8578416527243
+        },
+        "warnings": []
+      },
+      "arima": {
+        "parameters": {
+          "const": 224.16628060038354,
+          "ar.L1": 0.6148571837276997,
+          "ar.L2": 0.23746620439969962,
+          "sigma2": 3649.214097099497
+        },
+        "warnings": []
+      }
+    },
+    "issue_created": {
+      "naive": {
+        "parameters": {},
+        "warnings": []
+      },
+      "moving_average": {
+        "parameters": {},
+        "warnings": []
+      },
+      "ses": {
+        "parameters": {
+          "smoothing_level": 0.47606360733781955,
+          "initial_level": 186.12224163263082
+        },
+        "warnings": []
+      },
+      "arima": {
+        "parameters": {
+          "ar.L1": 0.09926987220927444,
+          "ma.L1": -0.5714006671420296,
+          "sigma2": 504.1932892202778
+        },
+        "warnings": []
+      }
+    }
+  },
+  "environment": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "statsmodels": "0.15.0",
+    "pandas": "3.1.2",
+    "patsy": "1.0.3"
+  },
+  "code_sha256": {
+    "__init__.py": "b349e7447dec9563bcb30e3b3b6c29621b91da1706205f8cd4ddee0924d1308d",
+    "core.py": "527d9f4dcb6745d0e4f70d32601378c0dde2c1821bcab91c4727497e258be1af",
+    "reporting.py": "3989b3ac9117ca5f087dbc90643f98773e7ce776f9f98a09e8af6c6640ee5a08",
+    "run_forecast.py": "7e2a2cf6cf4ce818dda1d7d258bceb4805b85ad4398a5e8d33c5cbdc1d7f5a64"
+  },
+  "chinese_font": "Microsoft YaHei",
+  "output_sha256": {
+    "figures/future_commit_count.png": "1d20f3defad054b94814f3671371bd4402e5e4505026f521e5ea13c9ad499462",
+    "figures/future_commit_count.svg": "9b7e7627bf0f0474a48871c48aa0343bf12d38fd56eb2f38d154f9c2b35485cc",
+    "figures/future_issue_created.png": "c2069e4d797300fe8a3a70c530c9e6e105411309d249e46f02509dd11453ab25",
+    "figures/future_issue_created.svg": "9f1608d469fbf9e9b1feaaf93193c8de6fb219524ff3c2b72289c15cca5a2105",
+    "figures/test_model_comparison.png": "dd3f931e84db740b1a8f9ffd0bf6f3e1d4edb3c789ed805847436636067ccf7f",
+    "figures/test_model_comparison.svg": "03cbcbe842b3d8f89dceb6332de9aa31a6a9494848cddb970fc5038fa8aa8133",
+    "figures/test_selected.png": "5fc89275d47a9d59fa3fd557ba3838ba8419b1fe588f80caa001122032ef2d36",
+    "figures/test_selected.svg": "70efbab9dd58f93223d7fd1a41d0cfddc5c5985858f4d79b3ee11aefbf47a6fd",
+    "forecast_report.html": "e430300c4187f3d9e67c075d74f589d35bb6c416034dc67cd72c6092034256d6",
+    "forecast_report.md": "94db486325b7bb3f7bf00777126ee31d4137318de13a7d14ff126ea133881d2f",
+    "future_all_models.csv": "080611b5106703af9c11979eed45adb26729bb7ee0bef7d6d1be4ab48c76d0c8",
+    "future_selected.csv": "88821ac4d71dfd8fe1379bcad57d6932497667c167065daf95587105d7f34873",
+    "test_metrics.csv": "20187f4545cca626e2e782c46d502b96f19f2b3759f789c78f488d3f3bb5bfd0",
+    "test_predictions.csv": "c37eed618342c2c8eaa79348bae10ef79145e131c968181f8f0ae1735e63d45c",
+    "validation_candidates.csv": "3ac04266015ad63ced2ad9aabfc8f7980f27c798b79a47c8d2549b78accceb0e",
+    "validation_predictions.csv": "91a8f50b82945e0626a00ad2f02202bb1e82836e189448f33ff744409cc38034"
+  }
+}

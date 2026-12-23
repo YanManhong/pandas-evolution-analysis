@@ -1,0 +1,3 @@
+# 历史分析和静态图表；不需要 pandas、HoloViz 或 GPU 环境。
+numpy>=1.24
+matplotlib>=3.7

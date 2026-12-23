@@ -1,0 +1,15 @@
+{
+  "start": "2023-01-01T00:00:00Z",
+  "end_exclusive": "2026-12-01T00:00:00Z",
+  "forecast_columns": [
+    "commit_count",
+    "issue_created"
+  ],
+  "backlog": "not_reconstructed",
+  "issue_closed": "Observed last closed_at from stored snapshots; not all close/reopen events.",
+  "active_developers": "Observed author identities excluding explicitly identified bots; email-only identities remain.",
+  "first_observed_authors": "First appearance in this observation window, not first contribution to pandas.",
+  "lifecycle": "Created-in-window cohort; duration only for observed closure/merge before cutoff; later or absent endpoints remain missing.",
+  "labels": "Collection snapshots, multi-label; not historical as-of labels.",
+  "release_windows": "Seven full UTC days before and after each release, excluding the release day; overlapping windows are not independent."
+}

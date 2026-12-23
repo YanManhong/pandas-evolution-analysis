@@ -1,0 +1,230 @@
+{
+  "generated_at": "2026-12-10T10:19:59.035619+00:00",
+  "study": {
+    "start": "2023-01-01T00:00:00Z",
+    "end_exclusive": "2026-12-01T00:00:00Z",
+    "forecast_columns": [
+      "commit_count",
+      "issue_created"
+    ],
+    "backlog": "not_reconstructed",
+    "issue_closed": "Observed last closed_at from stored snapshots; not all close/reopen events.",
+    "active_developers": "Observed author identities excluding explicitly identified bots; email-only identities remain.",
+    "first_observed_authors": "First appearance in this observation window, not first contribution to pandas.",
+    "lifecycle": "Created-in-window cohort; duration only for observed closure/merge before cutoff; later or absent endpoints remain missing.",
+    "labels": "Collection snapshots, multi-label; not historical as-of labels.",
+    "release_windows": "Seven full UTC days before and after each release, excluding the release day; overlapping windows are not independent."
+  },
+  "checks": {
+    "issue_pr_ids_match": true,
+    "all_months_complete": true,
+    "unique_commit_shas": true,
+    "contributor_totals_match": true
+  },
+  "source_quality_status": "passed_with_limitations",
+  "git_verification": {
+    "status": "passed",
+    "git_count": 8932,
+    "api_count": 8932,
+    "missing_from_api": [],
+    "missing_from_git": [],
+    "git_sha_set_digest": "5a7040e1a6f8aff05f52ffffa772dd79a9673556c3678c86d2a909be81eb616f",
+    "api_sha_set_digest": "5a7040e1a6f8aff05f52ffffa772dd79a9673556c3678c86d2a909be81eb616f",
+    "checked_at": "2026-12-10T10:16:30.823016+00:00",
+    "repo": "pandas-dev/pandas",
+    "branch": "main",
+    "head": "d1724c6569d882790fee4e1f692f2d18107b756b",
+    "start": "2023-01-01T00:00:00Z",
+    "end_exclusive": "2026-12-01T00:00:00Z",
+    "full_reachable_commit_objects": 40085,
+    "filter": "tree:0",
+    "tls_certificate_verification": true,
+    "scope": "Full commit DAG reachable from the current default branch; not all remote branches or deleted commits.",
+    "cache_bytes": 19327429
+  },
+  "inputs": {
+    "commits.jsonl": {
+      "bytes": 41419175,
+      "sha256": "1f9f1e03fa9710006feb79848a6785aa8c197e5505ce48d7d9d88a5043d79e97"
+    },
+    "issues.jsonl": {
+      "bytes": 162128573,
+      "sha256": "e7a71795e36fa93e55b1129d13a83ad8ab2ddb067b4d92364a23829d017f2102"
+    },
+    "pulls.jsonl": {
+      "bytes": 738291636,
+      "sha256": "dbef5cb561e1255000c23b33d6f4feafa59aead37bc75a8c8456b5c735e8ebd7"
+    },
+    "releases.jsonl": {
+      "bytes": 814216,
+      "sha256": "5482d49c7c0eaf80426ed1d2f37d85ecdb5bf5126606d6fac118c592d77a34d7"
+    },
+    "metadata.json": {
+      "bytes": 987,
+      "sha256": "c5fcee2e4461a1db4f76c8b0081ff39d2b923332fa13353872a01f822ca80bd0"
+    }
+  },
+  "environment": {
+    "python": "3.13.13",
+    "numpy": "2.5.3",
+    "matplotlib": "3.11.2",
+    "chinese_font": "Microsoft YaHei"
+  },
+  "analysis_inputs": {
+    "commit_authors.csv": {
+      "bytes": 1069907,
+      "sha256": "f3a80cbed6fa2ab1de782c97b2cfd5a4998e18da87d37812ad0f9ff5f2121688"
+    },
+    "contributors.csv": {
+      "bytes": 129372,
+      "sha256": "3fef1ad54823b67312c319ca733896c645fae275e71650298f978708a1808664"
+    },
+    "issue_closures.csv": {
+      "bytes": 518625,
+      "sha256": "d192fcc4276ce60a4d6d2d6fadc66a8c21de8e2cbf72f414311342cfefb2f018"
+    },
+    "issue_labels.csv": {
+      "bytes": 2347,
+      "sha256": "ff1fd028592b4441ee828e10b327f797b112f84de31e8d0b5987858a3f894cf4"
+    },
+    "issue_lifecycle.csv": {
+      "bytes": 773927,
+      "sha256": "932049e6e91fa9b032de8f982f417061ada0b969f856227569b351e6acec7f51"
+    },
+    "monthly_metrics.csv": {
+      "bytes": 3388,
+      "sha256": "2c3d73541b277e97cac07c61837202342d0e2566ce5f7c7bde19ffde0b573c55"
+    },
+    "pr_lifecycle.csv": {
+      "bytes": 1259436,
+      "sha256": "43fbedfe6da1c35797ff933034c712c50e0c77ef32901a57ecaa5781ea261733"
+    },
+    "pr_merges.csv": {
+      "bytes": 732012,
+      "sha256": "f13c3ab17b224a4ab2b39a5b5e6b4b6360018ebb05d6abdd86788d84dee4cb82"
+    },
+    "release_windows.csv": {
+      "bytes": 1742,
+      "sha256": "6e247724eb06949982ab0801fcb89da7e8955dfed42a0c1550cfc66ede682491"
+    },
+    "releases.csv": {
+      "bytes": 2173,
+      "sha256": "63983378091526f815b8bc6dbfc9bfa20adfabb5afb51527072b38e2eaa11237"
+    }
+  },
+  "source_collection_at": "2026-12-10T05:38:10Z",
+  "source_repaired_at": "2026-12-10T06:18:42.304341+00:00",
+  "figures": [
+    {
+      "stem": "01_monthly_activity",
+      "title": "开发与协作活动的月度变化",
+      "caption": "UTC，2023-01 至 2026-11；提交为默认分支作者时间；Issue 已排除 PR。三幅图纵轴尺度不同。",
+      "png": "01_monthly_activity.png",
+      "svg": "01_monthly_activity.svg"
+    },
+    {
+      "stem": "02_active_authors",
+      "title": "月度活跃作者与窗口内首次观察作者",
+      "caption": "优先账号 ID，缺少账号时用邮件哈希；不等同于自然人数。“首次观察”不表示首次向 pandas 贡献。",
+      "png": "02_active_authors.png",
+      "svg": "02_active_authors.svg"
+    },
+    {
+      "stem": "03_annual_comparison",
+      "title": "年度总量与可比月均活动",
+      "caption": "2026 年仅含 1—11 月；左图总量不可直接视为完整年度同比，右图按各年实际月份数计算月均。",
+      "png": "03_annual_comparison.png",
+      "svg": "03_annual_comparison.svg"
+    },
+    {
+      "stem": "04_contributor_distribution",
+      "title": "研究期贡献排名与集中程度（排除明确机器人）",
+      "caption": "分母为研究期内非明确机器人提交；不是 Contributors API 的仓库历史累计贡献。",
+      "png": "04_contributor_distribution.png",
+      "svg": "04_contributor_distribution.svg"
+    },
+    {
+      "stem": "05_issue_creation_closure",
+      "title": "纯 Issue 新增与可观察关闭量",
+      "caption": "关闭量含研究期前创建的记录；仅据快照的最后 closed_at 计数，不含完整关闭/重开事件史，不用于重建积压。",
+      "png": "05_issue_creation_closure.png",
+      "svg": "05_issue_creation_closure.svg"
+    },
+    {
+      "stem": "06_issue_duration",
+      "title": "研究期新建纯 Issue 的可观察处理耗时",
+      "caption": "仅统计截止前观察到最后关闭的创建队列；未关闭或截止后关闭的记录不填 0，闭合样本存在选择偏差。",
+      "png": "06_issue_duration.png",
+      "svg": "06_issue_duration.svg"
+    },
+    {
+      "stem": "07_issue_labels",
+      "title": "研究期新建纯 Issue 的标签分布（前 12 项）",
+      "caption": "标签为采集快照；同一 Issue 可含多个标签，标签计数相加可能超过 Issue 总数。Issue 不等同于 Bug。",
+      "png": "07_issue_labels.png",
+      "svg": "07_issue_labels.svg"
+    },
+    {
+      "stem": "08_pr_creation_merge",
+      "title": "PR 创建与合并活动",
+      "caption": "合并量包含研究期前创建而在研究期内合并的 PR；创建量与合并量不是同一创建队列。",
+      "png": "08_pr_creation_merge.png",
+      "svg": "08_pr_creation_merge.svg"
+    },
+    {
+      "stem": "09_pr_merge_duration",
+      "title": "研究期创建并在截止前合并的 PR 耗时",
+      "caption": "仅统计研究期创建、截止前有 merged_at 的 PR；未合并记录不填 0，未采审查评论不参与分析。",
+      "png": "09_pr_merge_duration.png",
+      "svg": "09_pr_merge_duration.svg"
+    },
+    {
+      "stem": "10_release_timeline",
+      "title": "版本发布时间线与相邻发布间隔",
+      "caption": "包含正式版本与预发布版本；首个研究期版本的前序间隔未计算，时间线依据 published_at。",
+      "png": "10_release_timeline.png",
+      "svg": "10_release_timeline.svg"
+    },
+    {
+      "stem": "11_release_windows",
+      "title": "发布前后活动的描述性比较",
+      "caption": "纳入 35 个完整前后窗口，排除发布当天；窗口可能重叠，灰线表示各次发布，不作因果或显著性结论。",
+      "png": "11_release_windows.png",
+      "svg": "11_release_windows.svg"
+    },
+    {
+      "stem": "12_monthly_correlations",
+      "title": "47 个月观测指标的描述性相关性",
+      "caption": "相关性不代表因果；共同时间趋势、计数结构和自相关均可能影响结果，不直接用于因果推断。",
+      "png": "12_monthly_correlations.png",
+      "svg": "12_monthly_correlations.svg"
+    },
+    {
+      "stem": "13_calendar_autocorrelation",
+      "title": "日历月份分布与自相关的探索性检查",
+      "caption": "每个日历月仅有 3—4 个样本；趋势和样本量会影响分组与自相关，不能据此确认稳定季节性或显著周期。",
+      "png": "13_calendar_autocorrelation.png",
+      "svg": "13_calendar_autocorrelation.svg"
+    }
+  ],
+  "forecast_models_trained": false,
+  "search_count_verification.json": {
+    "checked_at": "2026-12-10T09:59:15.722890+00:00",
+    "queries": [
+      {
+        "kind": "issue",
+        "query": "repo:pandas-dev/pandas is:issue created:2023-01-01..2026-11-30",
+        "total_count": 5071,
+        "incomplete_results": false,
+        "local_count": 5071
+      },
+      {
+        "kind": "pr",
+        "query": "repo:pandas-dev/pandas is:pr created:2023-01-01..2026-11-30",
+        "total_count": 13380,
+        "incomplete_results": false,
+        "local_count": 13396
+      }
+    ]
+  }
+}
