@@ -1,0 +1,150 @@
+﻿label,issue_count
+Bug,2479
+Needs Triage,922
+Enhancement,686
+Docs,607
+Closing Candidate,501
+Needs Discussion,429
+Arrow,399
+Groupby,232
+Regression,211
+Performance,210
+Reshaping,206
+Needs Info,200
+IO CSV,198
+Datetime,193
+Indexing,192
+Missing-data,183
+Deprecate,178
+Dtype Conversions,178
+Strings,175
+Build,166
+Usage Question,149
+API Design,137
+（无标签）,131
+Apply,127
+Numeric Operations,111
+Upstream issue,104
+Error Reporting,103
+Index,102
+IO Excel,97
+MultiIndex,96
+Non-Nano,86
+Reduction Operations,86
+CI,81
+Categorical,80
+Duplicate Report,80
+IO JSON,80
+API - Consistency,78
+Constructors,77
+NA - MaskedArrays,76
+Testing,76
+IO SQL,75
+Window,75
+ExtensionArray,72
+IO Parquet,70
+Visualization,67
+Copy / view semantics,66
+Needs Tests,66
+Timedelta,61
+Output-Formatting,60
+Timestamp,58
+Timezones,57
+IO Data,56
+Frequency,55
+Algos,50
+Warnings,50
+expressions,47
+Typing,46
+Resample,45
+Period,42
+Styler,42
+Compat,41
+Dependencies,39
+PDEP missing values,36
+Transformations,33
+Interval,32
+Sorting,29
+IO HDF5,28
+Nested Data,28
+Segfault,26
+Web,26
+DataFrame,25
+datetime.date,25
+metadata,25
+Series,24
+replace,24
+Code Style,23
+IO HTML,23
+Release,23
+Windows,22
+Clean,21
+Sparse,20
+Blocker,19
+Internals,17
+Refactor,17
+Subclassing,17
+pyarrow dtype retention,17
+cut,16
+setops,16
+PDEP6-related,14
+numba,14
+Benchmark,13
+Nullable by default,13
+IO LaTeX,12
+setitem-with-expansion,12
+ARM,11
+Describe/info/etc,11
+IO Format Request,11
+IO Stata,11
+IO XML,11
+Hindsight,10
+isin,10
+ufuncs,10
+Admin,9
+Astype,9
+Filters,9
+IO Pickle,9
+IO SAS,9
+duplicated,9
+Community,8
+Complex,8
+Conditionals,8
+New Option Request,8
+OS X,8
+Vote,8
+combine/combine_first/update,8
+cov/corr,8
+Cross-Dtype Numerical Stability,7
+IO Network,7
+Master Tracker,7
+Numeric stability,7
+python_scalars,7
+Accessors,6
+Change Default Keyword/Option Request,6
+freq retention,6
+hashing,6
+inplace,6
+Blocker for rc,5
+BytesDtype,5
+Obscure Inputs,5
+quantile,5
+32bit,4
+ExtensionArray - New Method Request,4
+Non-Unique Columns/Rows,4
+Python 3.13,4
+Python 3.15,4
+rename,4
+IO Fixed Width,3
+Localization,3
+Python 3.14,3
+Unreliable Test,3
+Free Threading,2
+Multi-Block,2
+Multithreading,2
+Python 3.12,2
+Unicode,2
+Void Dtype,2
+Indexing alignment,1
+Linux,1
+Name/Position Ambiguity,1

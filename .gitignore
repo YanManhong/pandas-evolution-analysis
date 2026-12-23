@@ -224,3 +224,10 @@ __marimo__/
 
 # Project data: raw API responses are large, regenerate via collect_data.py
 data/raw/
+data/validation/
+
+data/backups/
+data/git-history/
+
+# Local isolated forecasting dependencies; never submit an installed environment.
+.forecast-deps/

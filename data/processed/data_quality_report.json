@@ -1,0 +1,92 @@
+{
+  "checked_at": "2026-12-10T06:18:42.284678+00:00",
+  "start": "2023-01-01T00:00:00Z",
+  "end_exclusive": "2026-12-01T00:00:00Z",
+  "status": "passed_with_limitations",
+  "checks": {
+    "unique_primary_keys": true,
+    "nonempty_primary_keys": true,
+    "dates_in_range": true,
+    "issue_pr_consistent": true,
+    "monthly_totals_match": true,
+    "monthly_excludes_snapshot_fields": true,
+    "review_missing_is_explicit": true,
+    "contributors_are_marked_as_snapshot": true
+  },
+  "rows": {
+    "commits": 8932,
+    "issues": 18467,
+    "pull_requests": 13396,
+    "releases": 36,
+    "contributors": 4341
+  },
+  "duplicate_keys": {
+    "commits": 0,
+    "issues": 0,
+    "pull_requests": 0,
+    "releases": 0,
+    "contributors": 0
+  },
+  "missing_keys": {
+    "commits": 0,
+    "issues": 0,
+    "pull_requests": 0,
+    "releases": 0,
+    "contributors": 0
+  },
+  "dates_outside_range": {
+    "commits": 0,
+    "issues": 0,
+    "pull_requests": 0,
+    "releases": 0
+  },
+  "cross_table": {
+    "pure_issues": 5071,
+    "issue_pr_count": 13396,
+    "pulls_count": 13396,
+    "pulls_missing_from_issues": [],
+    "issue_pr_missing_from_pulls": []
+  },
+  "review_comments": {
+    "not_collected": 13396,
+    "collected_snapshot": 0,
+    "use_in_forecast": false
+  },
+  "contributors": {
+    "identities": 4341,
+    "anonymous_email_identities": 3927,
+    "scope": "repository_lifetime_snapshot",
+    "use_as_historical_monthly_count": false
+  },
+  "snapshot_fields": {
+    "issues_closed_after_cutoff": 104,
+    "pulls_closed_after_cutoff": 72,
+    "excluded_from_monthly": [
+      "state",
+      "comments",
+      "review_comments",
+      "closed_at",
+      "merged_at",
+      "contributors",
+      "stars",
+      "forks"
+    ]
+  },
+  "monthly": {
+    "rows": 47,
+    "totals": {
+      "commits": 8932,
+      "issues_opened": 5071,
+      "prs_opened": 13396,
+      "releases": 36
+    },
+    "complete_months": 47
+  },
+  "limitations": [
+    "Cross-table equality verifies stored PR consistency, not exhaustive recovery of all historical/deleted GitHub issues.",
+    "Contributor identities include accounts and anonymous emails; aliases cannot be resolved to unique natural persons.",
+    "State and comment totals are collection snapshots, not historical as-of values; no reopening history is reconstructed.",
+    "Monthly metrics contain only observed creation/publication counts; chronological train/test splitting is still required.",
+    "Commits describe the API default-branch history using author timestamps; branch and survivorship limits remain."
+  ]
+}

@@ -1,0 +1,31 @@
+﻿target,model,family,status,error,n,mae,rmse,mape_percent,zero_actual_count,spec,selected_configuration
+commit_count,naive,naive,ok,,27,31.037037037037038,39.72218337216437,35.77062792737934,0,"{""family"": ""naive""}",True
+commit_count,ma_3,moving_average,ok,,27,32.23456790123456,41.329300878566904,37.93609244490444,0,"{""family"": ""moving_average"", ""window"": 3}",True
+commit_count,ma_6,moving_average,ok,,27,34.413580246913575,43.91184350491334,43.360108677343774,0,"{""family"": ""moving_average"", ""window"": 6}",False
+commit_count,ma_12,moving_average,ok,,27,50.94135802469136,57.7552506832191,74.49483166857965,0,"{""family"": ""moving_average"", ""window"": 12}",False
+commit_count,ses,ses,ok,,27,31.138112214825576,39.978197852876704,36.63929687262508,0,"{""family"": ""ses""}",True
+commit_count,arima_0_0_0,arima,ok,,27,100.79823286368347,108.40232754203697,159.0396968178175,0,"{""family"": ""arima"", ""order"": [0, 0, 0]}",False
+commit_count,arima_1_0_0,arima,ok,,27,36.737512455723284,45.44163933227651,56.09636654536588,0,"{""family"": ""arima"", ""order"": [1, 0, 0]}",False
+commit_count,arima_0_0_1,arima,ok,,27,86.09777171480302,95.93528800977205,137.24257492674823,0,"{""family"": ""arima"", ""order"": [0, 0, 1]}",False
+commit_count,arima_1_0_1,arima,ok,,27,31.847455730900403,39.333421063830706,41.263481552192786,0,"{""family"": ""arima"", ""order"": [1, 0, 1]}",False
+commit_count,arima_2_0_0,arima,ok,,27,31.735391865834508,38.71651798447461,42.73140906505697,0,"{""family"": ""arima"", ""order"": [2, 0, 0]}",True
+commit_count,arima_0_0_2,arima,ok,,27,77.83080419971763,88.19779929873167,124.1118557112685,0,"{""family"": ""arima"", ""order"": [0, 0, 2]}",False
+commit_count,arima_0_1_0,arima,ok,,27,31.037037037037038,39.72218337216437,35.77062792737934,0,"{""family"": ""arima"", ""order"": [0, 1, 0]}",False
+commit_count,arima_1_1_0,arima,ok,,27,30.674029757857245,39.18098154837662,35.51751087693514,0,"{""family"": ""arima"", ""order"": [1, 1, 0]}",False
+commit_count,arima_0_1_1,arima,ok,,27,31.063894014199153,39.923288552050735,36.4803913593206,0,"{""family"": ""arima"", ""order"": [0, 1, 1]}",False
+commit_count,arima_1_1_1,arima,ok,,27,31.103229556002134,39.804231277287414,36.36932960837033,0,"{""family"": ""arima"", ""order"": [1, 1, 1]}",False
+issue_created,naive,naive,ok,,27,10.814814814814815,13.280450684008068,14.616871731391953,0,"{""family"": ""naive""}",True
+issue_created,ma_3,moving_average,ok,,27,10.30864197530864,11.724723271892993,14.070343453233559,0,"{""family"": ""moving_average"", ""window"": 3}",True
+issue_created,ma_6,moving_average,ok,,27,10.25925925925926,12.471943822678538,13.869512568803286,0,"{""family"": ""moving_average"", ""window"": 6}",False
+issue_created,ma_12,moving_average,ok,,27,18.787037037037038,23.483133558543567,26.67580871149727,0,"{""family"": ""moving_average"", ""window"": 12}",False
+issue_created,ses,ses,ok,,27,9.37177879065474,11.255139540597495,12.748112051120625,0,"{""family"": ""ses""}",True
+issue_created,arima_0_0_0,arima,ok,,27,58.25604728534826,59.52961013343861,80.45680014600408,0,"{""family"": ""arima"", ""order"": [0, 0, 0]}",False
+issue_created,arima_1_0_0,arima,ok,,27,17.74132195673876,20.90707850846165,25.24207016569648,0,"{""family"": ""arima"", ""order"": [1, 0, 0]}",False
+issue_created,arima_0_0_1,arima,ok,,27,49.93494179700577,52.217805583494275,68.81286306525034,0,"{""family"": ""arima"", ""order"": [0, 0, 1]}",False
+issue_created,arima_1_0_1,arima,ok,,27,9.808877562390954,12.643809687121527,14.156573290659086,0,"{""family"": ""arima"", ""order"": [1, 0, 1]}",False
+issue_created,arima_2_0_0,arima,ok,,27,12.050006897174958,15.213448897699484,17.41374647144639,0,"{""family"": ""arima"", ""order"": [2, 0, 0]}",False
+issue_created,arima_0_0_2,arima,ok,,27,39.97318300017085,43.99213854750472,55.33914223642137,0,"{""family"": ""arima"", ""order"": [0, 0, 2]}",False
+issue_created,arima_0_1_0,arima,ok,,27,10.814814814814815,13.280450684008068,14.616871731391953,0,"{""family"": ""arima"", ""order"": [0, 1, 0]}",False
+issue_created,arima_1_1_0,arima,ok,,27,10.122024093094321,12.162243056201703,13.741431683370529,0,"{""family"": ""arima"", ""order"": [1, 1, 0]}",False
+issue_created,arima_0_1_1,arima,ok,,27,9.38187897369988,11.261542133914553,12.754418336707051,0,"{""family"": ""arima"", ""order"": [0, 1, 1]}",False
+issue_created,arima_1_1_1,arima,ok,,27,9.293009628439926,11.19321342906812,12.635199493011973,0,"{""family"": ""arima"", ""order"": [1, 1, 1]}",True

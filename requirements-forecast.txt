@@ -1,0 +1,8 @@
+# 本轮实际验证版本；建议在已有虚拟环境中安装。
+-r requirements-analysis.txt
+scipy>=1.10
+statsmodels==0.15.0
+pandas==3.1.2
+patsy==1.0.3
+tzdata==2026.6
+pytz==2026.6
